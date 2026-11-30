@@ -48,6 +48,8 @@ either company, and contains none of their code.
 
 Updating from an earlier Dreamcatcher keeps your presets.
 
+<p align="center"><img src="docs/launchpad-presets.webp" alt="OpenGP5 Launchpad's Dreamcatcher presets page: eight named presets and every setting as a knob, in panels" width="820"></p>
+
 ## Controls
 
 | Control | Does |
@@ -115,6 +117,8 @@ Seven sections, 34 settings: **MAIN** (preset, mix, clock, tempo sync, volume), 
 </details>
 
 ## Bluetooth and MIDI
+
+<p align="center"><img src="docs/phone-remote.webp" alt="The phone remote with Dreamcatcher: the playing preset, the eight presets as pads, and the settings as knobs, in dark and light" width="480"></p>
 
 Dreamcatcher is a Bluetooth MIDI device (OpenGP5 1.0): connect to **OpenGP5** from a phone or tablet app, the
 [phone remote](https://opengp5.github.io/remote/), or a Mac (Audio MIDI Setup › Window › Show MIDI Studio ›
