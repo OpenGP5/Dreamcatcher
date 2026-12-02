@@ -213,12 +213,13 @@ int ui_draw(const ui_state_t *s, int force)
     }
 
     /* bar, rows 57..68: violet-to-pink fill; knob marker below while the setting waits for the knob */
-    h = s->frac + 256u * s->knob + 65536u * (s->live + 2u * s->on);
+    h = s->frac + 256u * s->knob + 65536u * (s->live + 2u * s->on + 4u * s->nobar);
     if (!valid[3] || h != last[3]) {
         int fill = 6 + (int)(s->frac * 142u + 127u) / 255;
         int kx = 6 + 3 + (int)(s->knob * 142u + 127u) / 255, j;
         last[3] = h; valid[3] = 1;
         begin(0, 57, UI_W, 12);
+        if (s->nobar) { rect(0, 57, UI_W, 12, c16(BG)); send(); return 1; }
         pill(6, 59, 148, 6, 3, c16(TRACK));
         for (x = 0; x < fill; x++) {
             uint16_t c = c16(s->live ? LIVE : (s->on ? mixc(VIOLET, PINK, (unsigned)x, 147) : DIM));

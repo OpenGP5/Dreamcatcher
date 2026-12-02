@@ -3,8 +3,8 @@
 <p align="center"><b>Ambient textures for the Valeton GP-5: an always-listening micro-looper, a glitch delay that smears into reverb, and grains.</b></p>
 
 <p align="center">
-  <a href="https://github.com/OpenGP5/Dreamcatcher/releases/latest"><img alt="Version 1.5.0" src="https://img.shields.io/badge/version-1.5.0-3cc0c1?style=flat-square"></a>
-  <a href="https://github.com/OpenGP5/OpenGP5"><img alt="Built on OpenGP5 1.0.0" src="https://img.shields.io/badge/built%20on-OpenGP5%201.0.0-5b6b7b?style=flat-square"></a>
+  <a href="https://github.com/OpenGP5/Dreamcatcher/releases/latest"><img alt="Version 1.6.0" src="https://img.shields.io/badge/version-1.6.0-3cc0c1?style=flat-square"></a>
+  <a href="https://github.com/OpenGP5/OpenGP5"><img alt="Built on OpenGP5 1.1.0" src="https://img.shields.io/badge/built%20on-OpenGP5%201.1.0-5b6b7b?style=flat-square"></a>
   <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/badge/licence-MIT-3ee8b5?style=flat-square"></a>
 </p>
 
@@ -58,7 +58,7 @@ Updating from an earlier Dreamcatcher keeps your presets.
 | **Volume knob** | Changes the chosen setting once you turn it a little. The value turns gold while it follows |
 | **Tap the foot switch** | Catch a loop, or let it go and listen again |
 | **Hold the foot switch** | While a loop plays: **overdub** into it until you let go (`DUB`). While listening: **freeze** the wet channel (`FRZ`) |
-| **Click PARA** | Save the sound into the active preset (`SAVED P3`). On PRESET with another slot highlighted: load it, or save there if it's empty |
+| **Click PARA** | Save the sound into the active preset (`SAVED P3`). On PRESET with another slot highlighted: load it, or save there if it's empty. On TUNER: open the tuner |
 | **Hold PARA 3 s** | Effect on or off. A caught loop stays caught. While off, the output is the exact dry signal |
 
 The LEDs glow violet when Dreamcatcher is on and dim red when it's off. The dot in the screen's header pulses with
@@ -85,6 +85,7 @@ Seven sections, 34 settings: **MAIN** (preset, mix, clock, tempo sync, volume), 
 | | SYNC | `FREE`, or `SYNC`: TIME, RATE, LENGTH (TAPE) and GRAIN become note values of BPM (`1/8.`, `1/4T`, `1 BAR` …), and the LFO keeps to the beat. Each offers only the values that fit at the tempo and CLOCK |
 | | BPM | 40 … 240, the tempo SYNC follows. SYNC and BPM are saved with each preset |
 | | VOLUME | Output level |
+| | TUNER | A click of PARA opens the tuner; press the foot switch or PARA to close it |
 | WET | TIME | Delay time, 4 ms … 1.16 s at 44 kHz (up to 37 s at a lower CLOCK). With SYNC: 1/32 … 1 bar |
 | | SMEAR | Diffusion and feedback: clean echoes … dense reverb |
 | | TONE | Darkens the repeats each time round; `OPEN` at the top |
@@ -178,6 +179,7 @@ Bluetooth). Phones don't list it in their Bluetooth settings: connect from the a
 
 | Version | Changes |
 |---|---|
+| 1.6.0 | On OpenGP5 1.1: a tuner (TUNER in MAIN, click PARA) |
 | 1.5.0 | On OpenGP5 1.0: Bluetooth MIDI (presets and every setting from a phone or computer), USB audio, the synced tempo exact |
 | 1.4.0 | Tempo sync: SYNC and BPM, with note values for TIME, RATE, LENGTH and GRAIN |
 | 1.3.0 | Preset names on the pedal; every setting is an OpenGP5 parameter, so Launchpad's editor and backups work through them |
@@ -226,7 +228,7 @@ the hall reverb and the final mix, so the dry sound never waits for the engine.
 | `nds32/ui.c` | The purple 160 × 80 screen, drawn in bands |
 | `nds32/firmware.c` | Connects the controls and screen to the platform; the LFO pulse |
 | `firmware.json`, `params.h` | Who it is (OpenGP5 1.0, 136 audio link words) and its settings as OpenGP5 parameters |
-| `opengp5/` | The platform, a git submodule pinned to a tested release (1.0.0) |
+| `opengp5/` | The platform, a git submodule pinned to a tested release (1.1.0) |
 
 <details>
 <summary><b>Things learnt on the way</b>, useful for any OpenGP5 firmware</summary>

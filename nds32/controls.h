@@ -10,7 +10,7 @@
  *   foot switch   tap: catch a micro-loop / let it go. Hold while a loop plays: overdub; hold while
  *                 listening: freeze the wet channel (both until release)
  *   click PARA    save the sound into the active preset; on PRESET (MAIN) with another slot highlighted by the
- *                 volume knob: load that slot (an empty one: save the sound there)
+ *                 volume knob: load that slot (an empty one: save the sound there); on TUNER (MAIN): the tuner
  *   hold PARA 3 s effect on / off (the looper is left as it is)
  * Presets (8 slots, each all settings + VOLUME) and the last-loaded slot are kept with dc_persist_load / _save,
  * which the firmware provides (the platform's flash store on the pedal, memory in tests).
@@ -39,7 +39,8 @@ unsigned dc_ui_level(void);                     /* output level 0..255 */
 
 unsigned dc_ui_on(void);
 unsigned dc_ui_caught(void);                    /* 0 listening, 1 loop, 2 overdub, 3 freeze */
-unsigned dc_ui_live(void);                      /* the chosen setting follows the knob */
+unsigned dc_ui_live(void);
+unsigned dc_ui_nobar(void);                     /* 1 = no bar under the value (TUNER) */                      /* the chosen setting follows the knob */
 unsigned dc_ui_sel(void);
 unsigned dc_ui_count(void);
 unsigned dc_ui_section(unsigned item);          /* SEC_* of a setting */
@@ -54,4 +55,5 @@ unsigned dc_ui_overlay(void);                   /* 1 while the screen shows savi
 /* implemented by the firmware (firmware.c; the tests have their own): a setting changed here (the pedal's controls,
  * a preset, the computer); the engine and the platform's parameters follow */
 void dc_on_set(unsigned id, uint32_t value);
+int dc_open_tuner(void);                        /* TUNER clicked: the platform's tuner (1 = shown) */
 #endif

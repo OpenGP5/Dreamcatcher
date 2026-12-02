@@ -24,6 +24,8 @@ void dc_on_set(unsigned id, uint32_t value)
     dc_engine_set(id, value);
     gp5_param_set(id, (int32_t)value);
 }
+/* TUNER clicked (controls.c): the platform's tuner (OpenGP5 1.1); a press of either control closes it */
+int dc_open_tuner(void) { return gp5_tuner_show(); }
 /* The computer set a parameter (OpenGP5 1.0, 7E 10): through the controls, as from the pedal */
 void fw_param_changed(unsigned id) { dc_ui_param_set(id, (uint32_t)gp5_param(id)); }
 
@@ -98,7 +100,8 @@ int fw_draw(int force)
     dc_ui_value(s.value);
     s.frac = (uint8_t)dc_ui_frac();
     s.knob = (uint8_t)gp5_knob();
-    s.live = (uint8_t)(dc_ui_live() || dc_ui_overlay());     /* gold while saving, too */
+    s.live = (uint8_t)(dc_ui_live() || dc_ui_overlay());
+    s.nobar = (uint8_t)dc_ui_nobar();     /* gold while saving, too */
     s.on = (uint8_t)dc_ui_on();
     s.caught = (uint8_t)dc_ui_caught();
     s.sel = (uint8_t)dc_ui_sel();

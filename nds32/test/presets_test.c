@@ -15,6 +15,8 @@ int dc_persist_save(const void *src, unsigned len) { memcpy(store, src, len); st
 
 static uint32_t dsp[DC_NPARAM];
 void dc_on_set(unsigned id, uint32_t value) { (void)id; (void)value; }   /* (firmware.c's: the engine and the platform) */
+static unsigned tuner_opened;
+int dc_open_tuner(void) { tuner_opened++; return 1; }
 static void drain(void) { uint32_t id, v; while (dc_ui_take(&id, &v)) dsp[id] = v; }
 static void ticks(unsigned n) { while (n--) dc_ui_tick(); }
 static void knob(unsigned v) { dc_ui_knob(v); dc_ui_knob(v); }
@@ -24,7 +26,7 @@ static void para(unsigned n) { dc_ui_para_down(); ticks(n); dc_ui_para_up(); tic
 static void foot(unsigned n) { dc_ui_foot_down(); ticks(n); dc_ui_foot_up(); ticks(5); drain(); }
 static const char *value(void) { static char v[16]; dc_ui_value(v); return v; }
 
-enum { I_PRESET, I_MIX, I_CLOCK, I_SYNC, I_BPM, I_VOLUME, I_TIME, I_GRAIN = 11, I_RATE = 16 };   /* (as nds32/controls.c lists them) */
+enum { I_PRESET, I_MIX, I_CLOCK, I_SYNC, I_BPM, I_VOLUME, I_TUNER, I_TIME, I_GRAIN = 12, I_RATE = 17 };   /* (as nds32/controls.c lists them) */
 
 int main(void)
 {
@@ -53,6 +55,14 @@ int main(void)
     foot(5); assert(dsp[DC_ON] == 0 && dsp[DC_CATCH] == 0);             /* foot still loops while off */
     para(350); assert(dsp[DC_ON] == 1 && saves == 0);
     para(150); assert(saves == 0);                                     /* 1.5 s: neither click nor hold */
+
+    /* TUNER: a click opens the tuner (no save); the knob changes nothing; a hold still switches on / off */
+    { int sv = saves; uint32_t before[DC_NPARAM]; memcpy(before, dsp, sizeof dsp);
+      go(I_TUNER); assert(strcmp(dc_ui_name(), "TUNER") == 0 && strcmp(value(), "CLICK") == 0 && dc_ui_frac() == 0 && dc_ui_nobar());
+      knob(0); knob(255); drain(); assert(memcmp(before, dsp, sizeof dsp) == 0);
+      para(5); assert(tuner_opened == 1 && saves == sv);
+      para(350); assert(dsp[DC_ON] == 0 && tuner_opened == 1); para(350); assert(dsp[DC_ON] == 1);
+      go(I_PRESET); assert(!dc_ui_nobar()); }
 
     /* bounces: one catch, not three; a very short click does not stick */
     dc_ui_foot_down(); ticks(1); dc_ui_foot_up(); ticks(1); dc_ui_foot_down(); ticks(8); dc_ui_foot_up();

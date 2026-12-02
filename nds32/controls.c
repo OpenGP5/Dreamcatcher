@@ -6,7 +6,8 @@
 #define BPM_MIN 40u
 #define BPM_N 201u                           /* BPM 40..240: the knob's steps */
 #define ID_PRESET 254u
-enum { I_PRESET, I_MIX, I_CLOCK, I_SYNC, I_BPM, I_VOLUME, I_TIME, I_SMEAR, I_TONE, I_CHANCE, I_GLITCH,
+#define ID_TUNER 253u                        /* TUNER: a click opens the platform's tuner (OpenGP5 1.1) */
+enum { I_PRESET, I_MIX, I_CLOCK, I_SYNC, I_BPM, I_VOLUME, I_TUNER, I_TIME, I_SMEAR, I_TONE, I_CHANCE, I_GLITCH,
        I_GRAIN, I_PITCH, I_SCALE, I_REVERSE, I_STUTTER, I_RATE, I_DEPTH, I_SHAPE, I_MOD,
        I_DISSOLVE, I_FILTER, I_LMODE, I_LENGTH, I_MOTION, I_LOOPLV, I_FADE, I_ROUTE,
        I_RDECAY, I_RMIX, I_RSIZE, I_RPREDLY, I_RMOD, I_RSHIMMER, I_N };
@@ -18,6 +19,7 @@ static const struct { const char *name; uint8_t sec, id; uint16_t n; } item[I_N]
     { "SYNC",     SEC_MAIN,  DC_SYNC,     2 },
     { "BPM",      SEC_MAIN,  DC_BPM,      BPM_N },
     { "VOLUME",   SEC_MAIN,  NO_DSP,      256 },
+    { "TUNER",    SEC_MAIN,  ID_TUNER,    1 },
     { "TIME",     SEC_WET,   DC_TIME,     256 },
     { "SMEAR",    SEC_WET,   DC_SMEAR,    256 },
     { "TONE",     SEC_WET,   DC_TONE,     256 },
@@ -241,6 +243,7 @@ static void para_hold(void) { set(DC_ON, !val[DC_ON]); }
 static void para_release(unsigned held)
 {
     if (held >= TAP_MAX) return;
+    if (sel == I_TUNER) { dc_open_tuner(); return; }
     if (sel == I_PRESET && hl != preset) {
         if (st.used & (1u << hl)) load_preset(hl); else save_preset(hl);
     } else save_preset(preset);
@@ -287,6 +290,7 @@ void dc_ui_knob(unsigned knob)
     int d;
     if (knob > 255u) knob = 255u;
     knob_now = knob;
+    if (item[sel].id == ID_TUNER) return;         /* nothing to set */
     if (!have_knob) { have_knob = 1; knob_ref = last_knob = knob; return; }
     if (!live) {
         d = (int)knob - (int)knob_ref;
@@ -364,6 +368,7 @@ unsigned dc_ui_caught(void)
     return val[DC_OVERDUB] && val[DC_CATCH] == 1 ? 2u : val[DC_FREEZE] ? 3u : val[DC_CATCH] == 1;
 }
 unsigned dc_ui_live(void) { return live; }
+unsigned dc_ui_nobar(void) { return item[sel].id == ID_TUNER && !dc_ui_overlay(); }
 unsigned dc_ui_sel(void) { return sel; }
 unsigned dc_ui_count(void) { return I_N; }
 unsigned dc_ui_section(unsigned i) { return i < I_N ? item[i].sec : 0; }
@@ -371,7 +376,7 @@ const char *dc_ui_section_name(unsigned s) { return s < SEC_N ? sec_name[s] : ""
 
 static unsigned cur(void)
 {
-    return item[sel].id == NO_DSP ? volume : item[sel].id == ID_PRESET ? hl : val[item[sel].id];
+    return item[sel].id == NO_DSP ? volume : item[sel].id == ID_PRESET ? hl : item[sel].id == ID_TUNER ? 0 : val[item[sel].id];
 }
 
 const char *dc_ui_name(void)
@@ -397,6 +402,7 @@ unsigned dc_ui_frac(void)
     if (saved_ticks) return 255;
     if (para_counting()) return (para.held - HOLD_SHOW) * 255u / (HOLD - HOLD_SHOW);
     if (item[sel].id == DC_BPM) return (cur() - BPM_MIN) * 255u / (BPM_N - 1u);
+    if (n < 2u) return 0;
     return n == 256 ? cur() : cur() * 255u / (n - 1u);
 }
 
@@ -477,6 +483,7 @@ void dc_ui_value(char *v)
         else if (x != preset) { unsigned n = slot_name(p, x); if (n) p += n; else { p = str(p, "LOAD P"); *p++ = (char)('1' + x); } }
         else { unsigned n = slot_name(p, x); if (n) p += n; else { *p++ = 'P'; *p++ = (char)('1' + x); } if (changed()) *p++ = '*'; }
         break;
+    case I_TUNER: p = str(p, "CLICK"); break;
     case I_CLOCK: p = str(p, clk_name[x]); break;
     case I_SYNC: p = str(p, x ? "SYNC" : "FREE"); break;
     case I_BPM: p = num(p, x); p = str(p, " BPM"); break;
