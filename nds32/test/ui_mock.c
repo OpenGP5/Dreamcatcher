@@ -80,21 +80,21 @@ int main(int argc, char **argv)
     turn_to(0); ticks(200, 150); shot(150);             /* PRESET again: P1* (changed since saved) */
     knob_to(150); fw_knob(60); ticks(5, 60); fw_para_down(); ticks(5, 60); fw_para_up(); ticks(160, 60);  /* slot 2 */
     fw_knob(10); ticks(5, 10); shot(10);                /* knob highlights slot 1: LOAD P1 (a click loads it) */
-    turn_to(4); knob_to(150); fw_knob(210); shot(210);  /* TIME */
-    turn_to(15); ticks(300, 210); shot(210);            /* RATE, pulse fading */
-    turn_to(19); knob_to(90); fw_knob(230); shot(230);  /* DISSOLVE reverse */
-    fw_foot_down(); ticks(5, 230); fw_foot_up(); ticks(5, 230); turn_to(23); shot(230);   /* loop caught, SPEED */
-    turn_to(21); knob_to(60); fw_knob(240); turn_to(23); knob_to(240); fw_knob(100); shot(100);  /* STRETCH, DRIFT */
+    turn_to(7); knob_to(150); fw_knob(210); shot(210);  /* TIME */
+    turn_to(17); ticks(300, 210); shot(210);            /* RATE, pulse fading */
+    turn_to(21); knob_to(90); fw_knob(230); shot(230);  /* DISSOLVE reverse */
+    fw_foot_down(); ticks(5, 230); fw_foot_up(); ticks(5, 230); turn_to(25); shot(230);   /* loop caught, SPEED */
+    turn_to(23); knob_to(60); fw_knob(240); turn_to(25); knob_to(240); fw_knob(100); shot(100);  /* STRETCH, DRIFT */
     fw_para_down(); ticks(160, 100); shot(100);         /* holding PARA: OFF IN, countdown */
     ticks(150, 100); fw_para_up(); ticks(5, 100); turn_to(2); shot(100);   /* off (loop still caught); CLOCK */
     fw_para_down(); ticks(320, 100); fw_para_up(); ticks(5, 100);           /* on again */
-    turn_to(12); knob_to(100); fw_knob(200); shot(200); /* SCALE: 5TH+OCT */
-    fw_foot_down(); ticks(60, 200); turn_to(25); shot(200);  /* holding the foot while the loop plays: DUB; FADE */
+    turn_to(14); knob_to(100); fw_knob(200); shot(200); /* SCALE: 5TH+OCT */
+    fw_foot_down(); ticks(60, 200); turn_to(27); shot(200);  /* holding the foot while the loop plays: DUB; FADE */
     fw_foot_up(); ticks(5, 200); fw_foot_down(); ticks(5, 200); fw_foot_up(); ticks(5, 200);   /* let go */
-    fw_foot_down(); ticks(60, 200); turn_to(11); shot(200);  /* holding the foot while listening: FREEZE; PITCH */
+    fw_foot_down(); ticks(60, 200); turn_to(13); shot(200);  /* holding the foot while listening: FREEZE; PITCH */
     fw_foot_up(); ticks(5, 200);
-    turn_to(27); knob_to(120); fw_knob(255); shot(255); /* REVERB DECAY at the top: HOLD */
-    turn_to(32); knob_to(255); fw_knob(160); shot(160); /* REVERB SHIMMER */
+    turn_to(29); knob_to(120); fw_knob(255); shot(255); /* REVERB DECAY at the top: HOLD */
+    turn_to(34); knob_to(255); fw_knob(160); shot(160); /* REVERB SHIMMER */
     turn_to(6); shot(160);                              /* TUNER: click to open */
     {   /* preset names (version 4): a short one, and a 12-character one in the smaller font */
         extern void dc_ui_reload(void);
