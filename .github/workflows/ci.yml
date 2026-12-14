@@ -1,0 +1,32 @@
+# Dreamcatcher's tests, and a build for the pedal, on every push and pull request.
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: The control-processor compiler's 32-bit C library; zlib for the screen mock-ups
+        run: sudo apt-get update && sudo apt-get install -y libc6-i386 zlib1g-dev
+      - uses: actions/cache@v4
+        with:
+          path: opengp5/fw-build
+          key: toolchain-${{ runner.os }}-${{ hashFiles('opengp5/release/setup-toolchain.sh') }}
+      - name: Compilers (pinned, checksum-checked)
+        run: opengp5/release/setup-toolchain.sh
+      - name: Tests on the computer (the sound engine, the screens, the presets)
+        run: ./test.sh
+      - name: Build the firmware for the pedal
+        run: ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: |
+            build/GP-5_*.bin
+            build/screens.png
